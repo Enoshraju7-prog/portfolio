@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone flight controller · Enosh RD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/doc.css">
+<script>try{var t=localStorage.getItem('enosh-theme'),r=document.documentElement;if(t==='dark'){r.dataset.mode='dark'}else{r.dataset.mode='light';r.dataset.pal=t||'sky'}}catch(e){}</script>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← Portfolio</a>
+  <a class="pill" href="../index.html#now">Now building</a>
+</div>
+
+<main class="wrap">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg></div>
+  <h1>Drone flight controller from scratch</h1>
+  <p class="by">By Enosh Raju Devisetti<span>|</span>Plan · Dec 2026 – Jun 2027</p>
+
+  <figure class="frame">
+    <div class="tabs"><b>Control loop</b><span>Hardware</span><span>Safety</span></div>
+    <div class="fb">
+      <div class="ln"><span class="k">listen</span><span class="a">→</span><span>radio receiver: "hover"</span></div>
+      <div class="ln"><span class="k">feel</span><span class="a">→</span><span>MPU6050 over my own I2C driver: tilt and turn rate</span></div>
+      <div class="ln"><span class="k">think</span><span class="a">→</span><span>PID on the STM32 NUCLEO-F446RE</span></div>
+      <div class="ln"><span class="k">act</span><span class="a">→</span><span>4 PWM signals → ESCs → motors</span></div>
+      <div class="ln ok"><span class="k">repeat</span><span class="a">↻</span><span>hundreds of times a second</span></div>
+    </div>
+  </figure>
+  <p class="cap">The loop my firmware will run</p>
+
+  <h2>The goal</h2>
+  <p>A quadcopter flown by firmware I write myself on an STM32 NUCLEO-F446RE: my own drivers, sensor fusion and PID, with no ready-made flight software. The frame, motors, ESCs and battery are bought. The brain is mine.</p>
+  <div class="facts">
+    <div><b>Jun 2027</b><span>target: steady hover on a test rig</span></div>
+    <div><b>F446RE</b><span>Cortex-M4 brain, register-level C</span></div>
+    <div><b>MPU6050</b><span>tilt and rotation sensor</span></div>
+  </div>
+
+  <h2>The road there</h2>
+  <ol class="steps">
+    <li class="now"><b>GPIO driver + interrupts</b><small>Now · debounced button interrupt on my own driver</small></li>
+    <li><b>I2C driver → read the MPU6050</b><small>Dec 2026</small></li>
+    <li><b>Timers + PWM → drive servos and ESCs</b><small>Jan 2027</small></li>
+    <li><b>Camera gimbal: my first PID loop</b><small>Jan 2027</small></li>
+    <li><b>Self-balancing robot + touch-screen PID tuner</b><small>Mar – Apr 2027</small></li>
+    <li><b>FreeRTOS: a scheduled control loop</b><small>Apr 2027</small></li>
+    <li><b>Drone v1: test rig, then a tethered hover</b><small>Apr – Jun 2027</small></li>
+  </ol>
+
+  <h2>Safety plan</h2>
+  <ul>
+    <li>Propellers off for every bench test</li>
+    <li>A failsafe before the first flight: if the radio signal is lost, land or cut the motors</li>
+    <li>First power-up of any board: check for shorts, then power through a fuse or a current-limited supply</li>
+    <li>Goggles on and the drone strapped down for motor tests</li>
+  </ul>
+
+  <h2>What I'll measure</h2>
+  <ul>
+    <li>How steadily it holds level: angle error over time</li>
+    <li>Control-loop timing, checked on a logic analyzer</li>
+    <li>Battery voltage, read through the ADC</li>
+  </ul>
+
+  <h2>Follow along</h2>
+  <p>Every step gets written up in my public study log.</p>
+  <div class="links">
+    <a href="https://enosh-embedded.vercel.app">Open Embedded Journey ↗</a>
+    <a class="alt" href="../index.html#now">Back to my roadmap</a>
+  </div>
+</main>
+
+<nav class="bar" aria-label="Page actions">
+  <a class="home" href="../index.html" aria-label="Back to portfolio">E</a>
+  <div class="pill">
+    <button type="button" id="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.5-1.6 0-.9-.6-1.4-.6-2.2 0-.9.7-1.7 1.7-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="tl">Theme</span></button>
+    <a id="li" href="https://www.linkedin.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="long">Share on</span>LinkedIn</a>
+    <button type="button" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy<span class="long">link</span></button>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/theme.js"></script>
+<script src="../assets/doc.js"></script>
+</body>
+</html>

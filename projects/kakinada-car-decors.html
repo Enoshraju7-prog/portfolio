@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kakinada Car Decors · Enosh RD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/doc.css">
+<script>try{var t=localStorage.getItem('enosh-theme'),r=document.documentElement;if(t==='dark'){r.dataset.mode='dark'}else{r.dataset.mode='light';r.dataset.pal=t||'sky'}}catch(e){}</script>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← Portfolio</a>
+  <a class="pill" href="../index.html#work">Live work</a>
+</div>
+
+<main class="wrap">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></div>
+  <h1>Kakinada Car Decors shop system</h1>
+  <p class="by">By Enosh Raju Devisetti<span>|</span>Oct 2026 – now</p>
+
+  <figure class="frame">
+    <div class="tabs"><b>Invoice → stock</b><span>Sales</span><span>Approvals</span></div>
+    <div class="fb">
+      <div class="ln"><span class="k">upload</span><span class="a">→</span><span>a supplier invoice comes in</span></div>
+      <div class="ln"><span class="k">read</span><span class="a">→</span><span>Azure Document Intelligence + PydanticAI extract it</span></div>
+      <div class="ln"><span class="k">approve</span><span class="a">→</span><span>approval before anything posts</span></div>
+      <div class="ln"><span class="k">receive</span><span class="a">→</span><span>the stock ledger updates, per SKU and variant</span></div>
+      <div class="ln"><span class="k">sell</span><span class="a">→</span><span>GST bill, sale recorded</span></div>
+      <div class="ln ok"><span class="k">audit</span><span class="a">→</span><span>every step leaves a trail</span></div>
+    </div>
+  </figure>
+  <p class="cap">A supplier invoice's path through the system</p>
+
+  <h2>Why I built it</h2>
+  <p>My father's car-accessories business in Kakinada is run by three partners, with a real storage unit and real customers. I'm digitising how it actually runs: buying, stocking, selling and billing. It's a long-term product for a real shop, not a demo.</p>
+  <div class="facts">
+    <div><b>Oct 2026</b><span>started</span></div>
+    <div><b>38</b><span>passing tests on 4 Oct 2026, more since</span></div>
+    <div><b>Private</b><span>it runs on the business's real data</span></div>
+  </div>
+
+  <h2>What it covers</h2>
+  <ul>
+    <li>Purchasing and supplier invoices</li>
+    <li>Products with SKUs, variants and vehicle fitment</li>
+    <li>Receiving and a stock ledger</li>
+    <li>Sales, services, returns and quotations</li>
+    <li>GST billing</li>
+    <li>Roles, approvals and an audit trail</li>
+  </ul>
+
+  <h2>How it's built</h2>
+  <div class="chips"><span>React</span><span>TypeScript</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>Alembic</span><span>PydanticAI</span><span>Azure Document Intelligence</span></div>
+  <p>AI helps read supplier invoices, and approvals keep a person in charge of what goes into the books.</p>
+
+  <h2>A decision I'd make again</h2>
+  <p><strong>Correct workflows before a pretty screen.</strong> I held off on the frontend redesign until the inventory, invoice and sales flows were right.</p>
+
+  <h2>See it</h2>
+  <p class="note">The app runs on the business's real data, so it isn't public. I'm happy to demo it on a call.</p>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/enosh-raju-devisetti-404093377">Ask for a demo on LinkedIn ↗</a>
+    <a class="alt" href="../index.html#work">Back to my work</a>
+  </div>
+</main>
+
+<nav class="bar" aria-label="Page actions">
+  <a class="home" href="../index.html" aria-label="Back to portfolio">E</a>
+  <div class="pill">
+    <button type="button" id="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.5-1.6 0-.9-.6-1.4-.6-2.2 0-.9.7-1.7 1.7-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="tl">Theme</span></button>
+    <a id="li" href="https://www.linkedin.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="long">Share on</span>LinkedIn</a>
+    <button type="button" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy<span class="long">link</span></button>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/theme.js"></script>
+<script src="../assets/doc.js"></script>
+</body>
+</html>

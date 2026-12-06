@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enosh RD · Portfolio</title>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('enosh-theme'),r=document.documentElement;if(t==='dark'){r.dataset.mode='dark'}else{r.dataset.mode='light';r.dataset.pal=t||'sky'}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: personal, warm, confident; a builder's scrapbook
+   IDEA: a face covered in laptop stickers, each one a place I built or learned something
+   PICTURE: my photo, zooming in as you scroll, one sticker popping per step
+   COLOUR+TYPE: warm cream + ink with one sky-blue accent; Inter Tight titles, Inter body
+   LAYOUT: sticky photo stage with a glass resume panel, then calm cream sections */
+:root{color-scheme:light;--bg:#f6efe5;--ink:#14161b;--mut:#5d6474;--card:rgba(255,255,255,.8);--line:rgba(20,22,27,.1);--blue:#1f5fd1;--g1:#9fcaf0;--g2:#d6e8f8}
+:root[data-pal=peach]{--bg:#f8f0e8;--g1:#f4bd98;--g2:#fbe0cc;--blue:#c2541c}
+:root[data-pal=mint]{--bg:#f3f3ea;--g1:#9fdcc4;--g2:#d4f0e4;--blue:#11795a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-mode=light]){color-scheme:dark;--bg:#121110;--ink:#f3eee7;--mut:#a8a198;--card:#1c1a18;--line:rgba(255,255,255,.12);--blue:#86b4ff;--g1:transparent;--g2:transparent}}
+:root[data-theme=dark]:not([data-mode=light]),:root[data-mode=dark]{color-scheme:dark;--bg:#121110;--ink:#f3eee7;--mut:#a8a198;--card:#1c1a18;--line:rgba(255,255,255,.12);--blue:#86b4ff;--g1:transparent;--g2:transparent}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;background:radial-gradient(70% 55% at 0% 100%,var(--g1) 0,transparent 70%),radial-gradient(50% 45% at 100% 0%,var(--g2) 0,transparent 70%),radial-gradient(45% 40% at 92% 78%,var(--g2) 0,transparent 70%),var(--bg);background-attachment:fixed}
+body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-events:none;z-index:-1}
+body::before{left:-24vmax;bottom:-32vmax;width:72vmax;height:72vmax;border:7vmax solid var(--g2);filter:blur(28px);opacity:.75}
+body::after{left:-10vmax;bottom:-18vmax;width:46vmax;height:46vmax;border:3vmax solid var(--g1);filter:blur(30px);opacity:.45}
+a{color:inherit}
+h1,h2,h3{font-family:'Inter Tight',Inter,system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.band{padding:clamp(52px,7vw,104px) max(5vw,18px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+<style>
+:root{--wall:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(25,30,25,.35) 100%),linear-gradient(90deg,#66705f 0%,#7f8876 28%,#94978b 62%,#9a9b91 100%);--hpanel:rgba(22,26,20,.36);--hmob:linear-gradient(to bottom,rgba(20,24,19,0) 0,rgba(20,24,19,.6) 18%,rgba(16,19,15,.9) 55%);--htx:#fff;--hmut:rgba(255,255,255,.8);--hli:rgba(255,255,255,.95);--hdash:rgba(255,255,255,.55);--hline:rgba(255,255,255,.3);--hpill:rgba(24,27,22,.45);--hpilltx:#fff;--hgo:#fff;--hgotx:#16130f;--hdot:rgba(255,255,255,.5);--hdoton:#fff}
+.hero{position:relative;background:var(--wall);color:var(--htx)}
+.js .hero{height:calc(var(--n,7) * 78svh + 100svh)}
+.stage{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--wall)}
+.js .stage{position:sticky;top:0}
+.photo{position:absolute;inset:0}
+.frame{position:absolute;left:var(--fx,34%);top:var(--fy,50%);height:var(--fh,117%);aspect-ratio:1024/1368;translate:-45% -47%;scale:calc(1 + var(--p,0) * var(--zz,.25));transform-origin:45% 47%;container-type:inline-size}
+.jig{position:absolute;inset:0;transform-origin:50% 75%}
+.jig>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.jig>img.alt{opacity:0;transition:opacity .12s}
+.reacting .jig>img.alt{opacity:1}
+.flinch .jig{animation:flinch .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes flinch{0%{rotate:0deg;scale:1}18%{rotate:-2.4deg;scale:.97 1.03}42%{rotate:1.6deg;scale:1.02 .98}68%{rotate:-.7deg;scale:1}100%{rotate:0deg;scale:1}}
+.hs{-webkit-appearance:none;appearance:none;position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2}
+.hs img{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% 60%;transition:transform .5s cubic-bezier(.2,.9,.25,1.25),filter .4s}
+.hs:hover img{transform:scale(1.08)}
+.hs.on{z-index:3}
+.hs.on img{transform:scale(1.25) rotate(-5deg) translateY(-6%);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 12px rgba(255,255,255,.85)) drop-shadow(0 14px 14px rgba(0,0,0,.35));animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 22px rgba(255,255,255,1)) drop-shadow(0 16px 16px rgba(0,0,0,.35))}}
+.hs.peel img{animation:peel .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes peel{0%{scale:1}35%{scale:.82}70%{scale:1.14}100%{scale:1}}
+.stag{position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 0;white-space:nowrap;background:#fff;color:#16130f;font:700 13px/1 'Inter Tight',Inter,sans-serif;font-size:clamp(11px,1.6cqw,14px);padding:.6em .9em;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25);opacity:0;scale:.9;transition:opacity .3s,scale .3s;pointer-events:none}
+.hs.on .stag,.hs:hover .stag,.hs.flash .stag{opacity:1;scale:1}
+.top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;z-index:6}
+.top a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;background:var(--hpill);color:var(--hpilltx);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-decoration:none;font:600 14px Inter,sans-serif;border:1px solid var(--hline)}
+.top nav{display:flex;gap:8px}
+.panel{position:absolute;top:0;right:0;bottom:0;width:min(42%,600px);background:var(--hpanel);-webkit-backdrop-filter:blur(22px) saturate(1.05);backdrop-filter:blur(22px) saturate(1.05);border-left:1px solid var(--hline);z-index:4;text-shadow:0 1px 14px rgba(0,0,0,.22)}
+.item{position:absolute;left:clamp(24px,3.4vw,52px);right:clamp(24px,3vw,44px);top:50%;transform:translateY(-46%);opacity:0;transition:opacity .45s,transform .45s;pointer-events:none}
+.item.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.yr{font:500 14px Inter,sans-serif;color:var(--hmut);margin:0 0 10px;font-variant-numeric:tabular-nums}
+.item h1{font-size:clamp(38px,4.6vw,62px);line-height:1.02;margin:0 0 10px}
+.item h2{display:flex;align-items:center;gap:12px;font-size:clamp(26px,2.6vw,36px);line-height:1.08;margin:0 0 6px}
+.lg{flex:none;width:44px;height:44px;border-radius:11px;background:#fff;display:grid;place-items:center;color:#16130f;text-shadow:none}
+.lg svg{width:24px;height:24px}
+.role{color:var(--hmut);margin:0 0 16px;font-size:16px}
+.item ul{list-style:none;margin:0;padding:0}
+.item li{padding-left:22px;position:relative;margin:0 0 9px;font-size:16px;color:var(--hli)}
+.item li::before{content:"—";position:absolute;left:0;color:var(--hdash)}
+.go{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 18px;border-radius:999px;background:var(--hgo);color:var(--hgotx);text-decoration:none;font-weight:600;font-size:15px;text-shadow:none}
+.hint{margin:18px 0 0;color:var(--hmut);font-size:14px}
+.dots{position:absolute;right:16px;bottom:14px;display:flex;z-index:6}
+.dots button{width:26px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--hdot);transition:transform .3s,background .3s}
+.dots .on i{background:var(--hdoton);transform:scale(1.4)}
+html:not(.js) .stage{height:auto;min-height:100svh}
+html:not(.js) .photo{position:relative;height:70svh}
+html:not(.js) .panel{position:relative;width:auto}
+html:not(.js) .item{position:relative;opacity:1;transform:none;top:auto;left:auto;right:auto;padding:24px}
+@media (max-width:760px){
+ .frame{--fx:50%;--fy:30%;--fh:93%;--zz:.12}
+ .top nav{display:none}
+ .panel{top:auto;left:0;width:auto;height:44%;border-left:0;background:var(--hmob);-webkit-backdrop-filter:none;backdrop-filter:none}
+ .item{top:auto;bottom:56px;left:20px;right:20px;transform:translateY(10px)}
+ .item.on{transform:none}
+ .item h1{font-size:34px}
+ .item h2{font-size:24px}
+ .lg{width:38px;height:38px}
+ .item li{font-size:15px;margin-bottom:6px}
+ .role{margin-bottom:10px;font-size:15px}
+ .dots{left:50%;right:auto;transform:translateX(-50%);bottom:6px}
+ .top a{min-height:38px;padding:0 12px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.frame{scale:1!important}}
+</style>
+<div class="stage" id="stage">
+  <div class="photo">
+    <div class="frame" id="frame">
+      <div class="jig">
+        <img src="assets/me-stickers.webp" alt="Cartoon portrait of Enosh Raju Devisetti with his project stickers on his face" id="face" data-reacts="">
+        <img class="alt" id="face2" alt="" aria-hidden="true">
+          <button type="button" class="hs" data-k="1" aria-label="Chip sticker: Embedded Journey" style="--x:52.64%;--y:19.15%;--w:11.72%;--h:8.11%"><img src="assets/stk-chip.webp" alt=""><span class="stag">STM32 · Embedded Journey</span></button>
+          <button type="button" class="hs" data-k="1" aria-label="Small chip sticker: Embedded Journey" style="--x:44.92%;--y:26.17%;--w:9.08%;--h:6.29%"><img src="assets/stk-chip2.webp" alt=""><span class="stag">STM32 · register-level C</span></button>
+          <button type="button" class="hs" data-k="2" aria-label="Receipt sticker: Kakinada Car Decors" style="--x:28.03%;--y:25.07%;--w:10.64%;--h:8.77%"><img src="assets/stk-receipt.webp" alt=""><span class="stag">KCD · shop system</span></button>
+          <button type="button" class="hs" data-k="3" aria-label="Car sticker: MM Car Care" style="--x:21.09%;--y:49.56%;--w:10.94%;--h:8.19%"><img src="assets/stk-car.webp" alt=""><span class="stag">MM Car Care</span></button>
+          <button type="button" class="hs" data-k="4" aria-label="Briefcase sticker: ZS Associates internship" style="--x:30.18%;--y:70.32%;--w:8.89%;--h:8.19%"><img src="assets/stk-case.webp" alt=""><span class="stag">ZS Associates</span></button>
+          <button type="button" class="hs" data-k="5" aria-label="Flame sticker: ONGC" style="--x:19.73%;--y:28.14%;--w:5.37%;--h:8.77%"><img src="assets/stk-flame.webp" alt=""><span class="stag">ONGC</span></button>
+          <button type="button" class="hs" data-k="6" aria-label="Graduation cap sticker: BITS Pilani" style="--x:64.75%;--y:27.05%;--w:11.72%;--h:9.14%"><img src="assets/stk-cap.webp" alt=""><span class="stag">BITS Pilani</span></button>
+          <button type="button" class="hs" data-go="now" aria-label="Drone sticker: what I am building next" style="--x:56.05%;--y:47.37%;--w:16.89%;--h:8.11%"><img src="assets/stk-drone.webp" alt=""><span class="stag">Drone v1 · 2027</span></button>
+          <button type="button" class="hs" data-go="now" aria-label="Sound wave sticker: Sound Eyes project" style="--x:24.02%;--y:60.01%;--w:6.15%;--h:7.09%"><img src="assets/stk-wave.webp" alt=""><span class="stag">Sound Eyes</span></button>
+          <button type="button" class="hs" aria-label="Map pin sticker: Kakinada" style="--x:60.16%;--y:82.31%;--w:8.01%;--h:8.41%"><img src="assets/stk-pin.webp" alt=""><span class="stag">Kakinada, India</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="top">
+    <a href="#top">Enosh RD</a>
+    <nav><a href="https://github.com/Enoshraju7-prog">GitHub</a><a href="https://www.linkedin.com/in/enosh-raju-devisetti-404093377">LinkedIn</a></nav>
+  </div>
+
+  <div class="panel">
+    <article class="item on">
+      <p class="yr">Kakinada, India</p>
+      <h1>Enosh Raju Devisetti</h1>
+      <p class="role">Embedded firmware · control · robotics</p>
+      <ul>
+        <li>Electronics &amp; Instrumentation graduate, BITS Pilani Hyderabad (2026)</li>
+        <li>Writing STM32 drivers from scratch, on the way to my own drone flight controller</li>
+        <li>I also ship real software for my family's businesses</li>
+      </ul>
+      <p class="hint">Scroll to zoom in · tap a sticker</p>
+    </article>
+
+    <article class="item">
+      <p class="yr">2026 – now</p>
+      <h2><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>Embedded Journey</h2>
+      <p class="role">Self-taught firmware, logged in public</p>
+      <ul>
+        <li>STM32 NUCLEO-F446RE and F030R8, register-level C</li>
+        <li>Building my own GPIO driver; next come I2C, timers and PWM</li>
+        <li>Every study day written up, with diagrams</li>
+      </ul>
+      <a class="go" href="https://enosh-embedded.vercel.app">Read the notes ↗</a>
+    </article>
+
+    <article class="item">
+      <p class="yr">Oct 2026 – now</p>
+      <h2><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span>Kakinada Car Decors</h2>
+      <p class="role">Builder · shop system for my father's business</p>
+      <ul>
+        <li>Purchasing, stock ledger, GST billing, sales, returns and quotations</li>
+        <li>AI-assisted supplier-invoice reading, with approvals and an audit trail</li>
+        <li>React + TypeScript, FastAPI, PostgreSQL</li>
+      </ul>
+      <a class="go" href="projects/kakinada-car-decors.html">Read the build →</a>
+    </article>
+
+    <article class="item">
+      <p class="yr">2026 – now</p>
+      <h2><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-4l2.5-5h13L21 12v4z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>MM Car Care</h2>
+      <p class="role">Builder · our family garage in Kakinada</p>
+      <ul>
+        <li>Live website with services, booking and a blog</li>
+        <li>English + Telugu AI phone agent: 30+ real customer calls by Jul 2026</li>
+        <li>Next.js, Vercel and Vapi, built with Claude Code</li>
+      </ul>
+      <a class="go" href="projects/mm-car-care.html">Read the build →</a>
+    </article>
+
+    <article class="item">
+      <p class="yr">Aug – Dec 2025</p>
+      <h2><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span>ZS Associates</h2>
+      <p class="role">Intern, Tech Innovation Lab · Bengaluru</p>
+      <ul>
+        <li>Tested AI-agent workflows for pharma marketing against the manual way</li>
+        <li>Evaluated Databricks' AI agents and wrote up best practices</li>
+        <li>Practice School II, BITS Pilani</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <p class="yr">May – Jul 2024</p>
+      <h2><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 6.5 6 10.5a6 6 0 0 1-12 0C6 10 8.5 8 9.5 6c.8 2 1.6 3 2.5 3.5.6-2 .4-4.5 0-6.5z"/></svg></span>ONGC</h2>
+      <p class="role">Practice School I · Kakinada</p>
+      <ul>
+        <li>Industrial instrumentation, sensors and process control</li>
+        <li>Saw it all running at a gas-processing facility</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <p class="yr">2022 – 2026</p>
+      <h2><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span>BITS Pilani, Hyderabad</h2>
+      <p class="role">B.E. (Hons.) Electronics &amp; Instrumentation</p>
+      <ul>
+        <li>Coursework builds: FPGA audio on a ZedBoard, an Arduino smoke detector, a PLC parking gate</li>
+      </ul>
+      <a class="go" href="#now">What I'm building next ↓</a>
+    </article>
+  </div>
+
+  <div class="dots" id="dots"></div>
+</div>
+</header>
+
+<main>
+<section class="band" id="now">
+<style>
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;margin-bottom:30px}
+.hd h2{font-size:clamp(32px,4.2vw,52px);line-height:1.05;margin:0}
+.hd p{margin:0;color:var(--mut);max-width:46ch}
+.rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.rail::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--line)}
+.rail li{position:relative;padding-top:40px}
+.rail li::before{content:"";position:absolute;top:7px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--mut)}
+.rail li.now::before{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 6px rgba(31,95,209,.18)}
+.rail .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;height:100%;display:flex;flex-direction:column;gap:6px}
+.when{font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
+.rail h3{font-size:21px;line-height:1.15;margin:0}
+.rail p{margin:0;color:var(--mut);font-size:15px}
+.tag{align-self:flex-start;margin-top:auto;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(95,90,83,.12);color:var(--mut)}
+.now .tag{background:rgba(31,95,209,.14);color:var(--blue)}
+.rail a{font-weight:600;color:var(--blue);text-decoration:none;font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+@media (max-width:980px){.rail{grid-template-columns:minmax(0,1fr);gap:12px}.rail::before{top:0;bottom:0;left:10px;right:auto;width:2px;height:auto}.rail li{padding:0 0 0 38px}.rail li::before{top:20px}}
+</style>
+<div class="in">
+  <div class="hd">
+    <h2>Now building</h2>
+    <p>One project at a time, each teaching the next, all leading to the drone. Dates from January on are plans.</p>
+  </div>
+  <ol class="rail">
+    <li class="now"><div class="card"><span class="when">Now</span><h3>Debounced button interrupt</h3><p>Runs on my own GPIO driver. The first project in my notes.</p><span class="tag">In progress</span></div></li>
+    <li><div class="card"><span class="when">Jan 2027</span><h3>Camera gimbal</h3><p>An MPU6050 and two servos keep a platform level. My first PID loop.</p><span class="tag">Planned</span></div></li>
+    <li><div class="card"><span class="when">Jan – Mar 2027</span><h3>Sound Eyes</h3><p>A wristband that buzzes for a doorbell, a horn or a pressure-cooker whistle, for people who can't hear them.</p><span class="tag">Planned</span></div></li>
+    <li><div class="card"><span class="when">Mar – Apr 2027</span><h3>Self-balancing robot</h3><p>Harder PID and motor control, tuned live from a touch screen I build with LVGL.</p><span class="tag">Planned</span></div></li>
+    <li><div class="card"><span class="when">Apr – Jun 2027</span><h3>Drone flight controller</h3><p>My own drivers, sensor fusion and PID on an STM32.</p><a href="projects/drone-flight-controller.html">See the plan →</a><span class="tag">Planned</span></div></li>
+  </ol>
+</div>
+</section>
+
+<section class="band" id="work" style="padding-top:0">
+<style>
+.live{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.cov{height:170px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 22px;color:#fff;position:relative}
+.cov svg{width:64px;height:64px;flex:none;opacity:.95}
+.cov code{font:500 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(0,0,0,.22);padding:6px 10px;border-radius:8px;overflow-wrap:anywhere}
+.bd{padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:12px;flex:1}
+.stt{font-size:14px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:8px}
+.stt i{width:9px;height:9px;border-radius:50%;background:#22a861}
+.stt i.priv{background:#d9a21b}
+.big h3{font-size:clamp(26px,3vw,36px);margin:0;line-height:1.05}
+.big p{margin:0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+@media (max-width:820px){.live{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="in">
+  <div class="hd">
+    <h2>Live work</h2>
+    <p>Software I built for my family's businesses, running with real customers and real stock.</p>
+  </div>
+  <div class="live">
+    <article class="big">
+      <div class="cov" style="background:#d63f45">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-4l2.5-5h13L21 12v4z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        <code>mmcarcarekakinada.co.in</code>
+      </div>
+      <div class="bd">
+        <span class="stt"><i></i>Live since May 2026</span>
+        <h3>MM Car Care</h3>
+        <p>The website for our family garage, plus an AI phone agent that answers in English and Telugu and passes every lead to the garage. 30+ real customer calls by July 2026.</p>
+        <div class="chips"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Vercel</span><span>Vapi</span><span>Resend</span></div>
+        <div class="acts"><a class="btn pri" href="https://mmcarcarekakinada.co.in">Visit site ↗</a><a class="btn" href="projects/mm-car-care.html">Read the build →</a></div>
+      </div>
+    </article>
+    <article class="big">
+      <div class="cov" style="background:#e39b0b">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+        <code>invoice → stock → GST bill</code>
+      </div>
+      <div class="bd">
+        <span class="stt"><i class="priv"></i>Deployed · private</span>
+        <h3>Kakinada Car Decors</h3>
+        <p>A full shop system for my father's car-accessories business: purchasing, stock, sales, returns and GST billing, with AI reading supplier invoices.</p>
+        <div class="chips"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>PostgreSQL</span><span>PydanticAI</span></div>
+        <div class="acts"><a class="btn pri" href="projects/kakinada-car-decors.html">Read the build →</a></div>
+      </div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="band" id="journey" style="padding-top:0">
+<style>
+.ejw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 56px;align-items:center}
+.ejw h2{font-size:clamp(32px,4.2vw,52px);margin:0 0 12px;line-height:1.05}
+.ejw p{color:var(--mut);margin:0 0 22px;max-width:46ch}
+.term{margin:0;background:#0c0c0f;border-radius:22px;padding:10px;box-shadow:0 0 0 1.5px rgba(0,0,0,.35),0 24px 60px rgba(20,40,80,.2);color:#dedee3}
+.term .tabs{display:flex;gap:18px;padding:6px 12px 10px;color:#8b8b95;font:500 12px Inter,sans-serif;border-bottom:1px solid #24242a;white-space:nowrap;overflow-x:auto}
+.term .tabs b{color:#fff;font-weight:600}
+.term .tb{padding:14px 12px 8px;font:13.5px/1.85 ui-monospace,SFMono-Regular,Menlo,monospace}
+.term .ln{display:grid;grid-template-columns:12ch 3ch minmax(0,1fr)}
+.term .k{color:#7fb4ff}.term .a{color:#5f5f69}.term .ok .k{color:#6ee7a8}
+@media (max-width:820px){.ejw{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.term .tb{font-size:12px}.term .ln{grid-template-columns:11ch 2.5ch minmax(0,1fr)}}
+</style>
+<div class="in ejw">
+  <div>
+    <h2>Embedded Journey</h2>
+    <p>My public study log for the STM32: every concept and study day written up with diagrams, kept by topic and by date.</p>
+    <a class="btn pri" href="https://enosh-embedded.vercel.app">Open the notes ↗</a>
+  </div>
+  <figure class="term" aria-label="Concepts covered so far">
+    <div class="tabs"><b>Concepts</b><span>Day logs</span><span>Projects</span></div>
+    <div class="tb">
+      <div class="ln"><span class="k">bus matrix</span><span class="a">→</span><span>how the CPU reaches memory and peripherals</span></div>
+      <div class="ln"><span class="k">clocks</span><span class="a">→</span><span>HSI, HSE, PLL and the clock tree</span></div>
+      <div class="ln"><span class="k">analyzer</span><span class="a">→</span><span>logic analyzer and aliasing</span></div>
+      <div class="ln"><span class="k">registers</span><span class="a">→</span><span>first register-level code</span></div>
+      <div class="ln"><span class="k">interrupts</span><span class="a">→</span><span>vector table, NVIC, EXTI</span></div>
+      <div class="ln"><span class="k">volatile</span><span class="a">→</span><span>reads the compiler must not skip</span></div>
+      <div class="ln"><span class="k">gpio</span><span class="a">→</span><span>registers and alternate functions</span></div>
+      <div class="ln ok"><span class="k">drivers</span><span class="a">→</span><span>my own GPIO driver (latest, Dec 2026)</span></div>
+    </div>
+  </figure>
+</div>
+</section>
+
+<section class="band" id="more">
+<style>
+.ob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ob article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.ob h3{font-size:22px;margin:0;line-height:1.15}
+.ob p{margin:0;color:var(--mut);font-size:15px}
+.ob .when{display:block}
+.ob .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:auto;padding-top:6px}
+.ob .links a{font-weight:600;color:var(--blue);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.ob .links em{font-style:normal;color:var(--mut);font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.cw{margin:20px 0 0;color:var(--mut);font-size:15px}
+@media (max-width:900px){.ob{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="in">
+  <div class="hd">
+    <h2>Other builds</h2>
+    <p>AI and software projects from 2025–26, from before I went all in on embedded.</p>
+  </div>
+  <div class="ob">
+    <article>
+      <span class="when">2026</span>
+      <h3>Document Copilot</h3>
+      <p>A research assistant over 25 SEC 10-K filings. Every answer cites the exact source passage.</p>
+      <div class="chips"><span>FastAPI</span><span>React</span><span>Postgres + pgvector</span></div>
+      <div class="links"><a href="https://document-copilot-frontend-production-85f8.up.railway.app">Live demo ↗</a><a href="https://github.com/Enoshraju7-prog/FS-GenAI-Project">Code ↗</a></div>
+    </article>
+    <article>
+      <span class="when">Jun – Jul 2026</span>
+      <h3>AI invoice review</h3>
+      <p>Reads supplier invoices, checks them against policy and suggests ledger accounts, with a human review screen.</p>
+      <div class="chips"><span>FastAPI</span><span>React</span><span>Azure Document Intelligence</span></div>
+      <div class="links"><em>Demo on request</em></div>
+    </article>
+    <article>
+      <span class="when">Dec 2025</span>
+      <h3>Agentic RAG router</h3>
+      <p>Sends each question to local documents or to live web search, database first.</p>
+      <div class="chips"><span>LangGraph</span><span>ChromaDB</span><span>Tavily</span></div>
+    </article>
+  </div>
+  <p class="cw">Coursework at BITS: FPGA audio on a ZedBoard (Verilog, I2S, SPI), an MQ-2 smoke detector, a PLC parking gate.</p>
+</div>
+</section>
+</main>
+
+<footer class="band ft">
+<style>
+.ft{border-top:1px solid var(--line)}
+.ft .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:22px}
+.ft h2{font-size:clamp(32px,4.2vw,52px);margin:0 0 8px;line-height:1.05}
+.ft p{margin:0;color:var(--mut)}
+.ft nav{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<div class="in">
+  <div>
+    <h2>Say hello</h2>
+    <p>Kakinada, India · open to embedded and robotics roles and MS programmes</p>
+  </div>
+  <nav>
+    <a class="btn pri" href="https://www.linkedin.com/in/enosh-raju-devisetti-404093377">LinkedIn ↗</a>
+    <a class="btn" href="https://github.com/Enoshraju7-prog">GitHub ↗</a>
+    <a class="btn" href="https://enosh-embedded.vercel.app">Embedded Journey ↗</a>
+  </nav>
+</div>
+</footer>
+
+<style>
+.bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,18px);display:flex;align-items:center;gap:10px;z-index:20;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.bar.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+html:not(.js) .bar{display:none}
+.bar .home{width:56px;height:56px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(20,40,80,.18);display:grid;place-items:center;color:var(--ink);text-decoration:none;font:800 22px 'Inter Tight',Inter,sans-serif}
+.bar .pill{display:flex;gap:2px;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(20,40,80,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bar button,.bar .pill a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ink);font:500 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.bar button:hover,.bar .pill a:hover{background:rgba(127,127,127,.12)}
+.bar svg{width:19px;height:19px;flex:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:21}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:600px){.bar{gap:6px}.bar .long{display:none}.bar button,.bar .pill a{padding:0 12px;font-size:14px}.bar .home{width:50px;height:50px}}
+</style>
+<nav class="bar" id="bar" aria-label="Page actions">
+  <a class="home" href="#top" aria-label="Back to top">E</a>
+  <div class="pill">
+    <button type="button" id="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.5-1.6 0-.9-.6-1.4-.6-2.2 0-.9.7-1.7 1.7-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="tl">Theme</span></button>
+    <a id="li" href="https://www.linkedin.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="long">Share on</span>LinkedIn</a>
+    <button type="button" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy<span class="long">link</span></button>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/theme.js"></script>
+<script src="assets/doc.js"></script>
+<script>
+{
+  const hero = document.querySelector('.hero');
+  const stage = document.getElementById('stage');
+  const items = [...stage.querySelectorAll('.item')];
+  const stickers = [...stage.querySelectorAll('.hs[data-k]')];
+  const dotsBox = document.getElementById('dots');
+  const N = items.length;
+  hero.style.setProperty('--n', N);
+  dotsBox.innerHTML = items.map((_, i) => `<button type="button" aria-label="Go to step ${i + 1} of ${N}"><i></i></button>`).join('');
+  const dots = [...dotsBox.children];
+  const bar = document.getElementById('bar');
+  let cur = -1;
+  const span = () => hero.offsetHeight - window.innerHeight;
+  function frame() {
+    const s = span();
+    const box = hero.getBoundingClientRect();
+    const top = box.top;
+    bar.classList.toggle('show', box.bottom < window.innerHeight * 0.45);
+    const p = s > 0 ? Math.min(1, Math.max(0, -top / s)) : 0;
+    stage.style.setProperty('--p', p.toFixed(4));
+    const k = Math.min(N - 1, Math.floor(p * N));
+    if (k !== cur) {
+      cur = k;
+      stage.dataset.k = k;
+      items.forEach((el, i) => el.classList.toggle('on', i === k));
+      stickers.forEach(el => el.classList.toggle('on', Number(el.dataset.k) === k));
+      dots.forEach((d, i) => d.classList.toggle('on', i === k));
+    }
+  }
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; frame(); }); }
+  }, { passive: true });
+  window.addEventListener('resize', frame);
+  const frameEl = document.getElementById('frame');
+  const face = document.getElementById('face');
+  const alt = document.getElementById('face2');
+  const reacts = (face.dataset.reacts || '').split(',').map(x => x.trim()).filter(Boolean);
+  reacts.forEach(src => { const im = new Image(); im.src = src; });
+  let ri = 0, rt = 0;
+  function react() {
+    frameEl.classList.remove('flinch'); void frameEl.offsetWidth; frameEl.classList.add('flinch');
+    if (reacts.length) {
+      alt.src = reacts[ri++ % reacts.length];
+      frameEl.classList.add('reacting');
+      clearTimeout(rt);
+      rt = setTimeout(() => frameEl.classList.remove('reacting'), 1500);
+    }
+  }
+  stage.querySelectorAll('.hs').forEach(stk => stk.addEventListener('click', () => {
+    stk.classList.remove('peel'); void stk.offsetWidth; stk.classList.add('peel');
+    react();
+    if (stk.dataset.k !== undefined) {
+      window.scrollTo({ top: hero.offsetTop + span() * ((Number(stk.dataset.k) + 0.5) / N), behavior: 'smooth' });
+    } else if (stk.dataset.go) {
+      document.getElementById(stk.dataset.go).scrollIntoView({ behavior: 'smooth' });
+    } else {
+      stk.classList.add('flash');
+      setTimeout(() => stk.classList.remove('flash'), 1600);
+    }
+  }));
+  dots.forEach((d, i) => d.addEventListener('click', () => {
+    window.scrollTo({ top: hero.offsetTop + span() * ((i + 0.5) / N), behavior: 'smooth' });
+  }));
+  frame();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MM Car Care · Enosh RD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/doc.css">
+<script>try{var t=localStorage.getItem('enosh-theme'),r=document.documentElement;if(t==='dark'){r.dataset.mode='dark'}else{r.dataset.mode='light';r.dataset.pal=t||'sky'}}catch(e){}</script>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← Portfolio</a>
+  <a class="pill" href="../index.html#work">Live work</a>
+</div>
+
+<main class="wrap">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-4l2.5-5h13L21 12v4z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+  <h1>MM Car Care: website + AI phone agent</h1>
+  <p class="by">By Enosh Raju Devisetti<span>|</span>Live since May 2026</p>
+
+  <figure class="frame">
+    <div class="tabs"><b>Call flow</b><span>Website</span><span>Alerts</span></div>
+    <div class="fb">
+      <div class="ln"><span class="k">caller</span><span class="a">→</span><span>rings MM Car Care</span></div>
+      <div class="ln"><span class="k">agent</span><span class="a">→</span><span>answers in English or Telugu (Vapi)</span></div>
+      <div class="ln"><span class="k">agent</span><span class="a">→</span><span>takes down the customer's request</span></div>
+      <div class="ln"><span class="k">sheet</span><span class="a">→</span><span>logs the lead in Google Sheets</span></div>
+      <div class="ln"><span class="k">email</span><span class="a">→</span><span>alerts the garage right away (Resend)</span></div>
+      <div class="ln ok"><span class="k">garage</span><span class="a">→</span><span>calls the customer back</span></div>
+    </div>
+  </figure>
+  <p class="cap">How a phone call turns into a lead</p>
+
+  <h2>What it is</h2>
+  <p>MM Car Care is my family's car garage in Kakinada. I built its website and an AI phone agent that answers customer calls in English and Telugu, then passes every lead to the garage.</p>
+  <div class="facts">
+    <div><b>May 2026</b><span>live since</span></div>
+    <div><b>30+</b><span>real customer calls handled by Jul 2026</span></div>
+    <div><b>2</b><span>languages on the phone: English and Telugu</span></div>
+  </div>
+
+  <h2>What I built</h2>
+  <h3>The website</h3>
+  <p>Service pages, booking and blog posts for search, deployed on Vercel.</p>
+  <h3>The phone agent</h3>
+  <p>A bilingual voice agent built on Vapi. It answers the call, takes down what the customer needs and hands it to the garage.</p>
+  <h3>The lead pipeline</h3>
+  <p>Every lead is logged to Google Sheets and sent to the garage by email through Resend.</p>
+  <h3>Getting customers</h3>
+  <p>I also set up a Google Ads campaign for the garage.</p>
+
+  <h2>How it's built</h2>
+  <div class="chips"><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Vercel</span><span>Vapi</span><span>Resend</span><span>Google Sheets</span><span>Claude Code</span></div>
+  <p>I built it with Claude Code as my pair programmer.</p>
+
+  <h2>What was hard</h2>
+  <p>The phone line. The hardest part was debugging SIP and audio connectivity between the telephony provider (Vobiz) and the voice agent.</p>
+
+  <h2>What's next</h2>
+  <p>I'm experimenting with a "site watchdog" agent that checks the site and its pages and writes a health report.</p>
+
+  <h2>Links</h2>
+  <div class="links">
+    <a href="https://mmcarcarekakinada.co.in">Visit the live site ↗</a>
+    <a class="alt" href="../index.html#work">Back to my work</a>
+  </div>
+</main>
+
+<nav class="bar" aria-label="Page actions">
+  <a class="home" href="../index.html" aria-label="Back to portfolio">E</a>
+  <div class="pill">
+    <button type="button" id="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.5-1.6 0-.9-.6-1.4-.6-2.2 0-.9.7-1.7 1.7-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="tl">Theme</span></button>
+    <a id="li" href="https://www.linkedin.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="long">Share on</span>LinkedIn</a>
+    <button type="button" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy<span class="long">link</span></button>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/theme.js"></script>
+<script src="../assets/doc.js"></script>
+</body>
+</html>
