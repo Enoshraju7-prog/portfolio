@@ -340,7 +340,7 @@ html:not(.js) .item{position:relative;opacity:1;transform:none;top:auto;left:aut
 
 <section class="band" id="more">
 <style>
-.ob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .ob article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
 .ob h3{font-size:22px;margin:0;line-height:1.15}
 .ob p{margin:0;color:var(--mut);font-size:15px}
@@ -354,9 +354,16 @@ html:not(.js) .item{position:relative;opacity:1;transform:none;top:auto;left:aut
 <div class="in">
   <div class="hd">
     <h2>Other builds</h2>
-    <p>AI and software projects from 2025–26, from before I went all in on embedded.</p>
+    <p>AI and software projects from 2025–26: data pipelines, agents and assistants that cite their sources.</p>
   </div>
   <div class="ob">
+    <article>
+      <span class="when">Dec 2026</span>
+      <h3>Datasheet → Catalog</h3>
+      <p>20 product datasheet PDFs into one Excel catalog where every value cites its file and page, with no AI in the pipeline. An agent then answers spec questions from it, with sources. Built as a forward-deployed-engineer take-home; 44/44 hand-checked values.</p>
+      <div class="chips"><span>Python</span><span>pdfplumber</span><span>openpyxl</span><span>MCP</span><span>GPT-5 mini</span></div>
+      <div class="links"><a href="https://datasheet-catalog-agent.vercel.app">Write-up ↗</a><a href="https://github.com/Enoshraju7-prog/datasheet-catalog-agent">Code ↗</a></div>
+    </article>
     <article>
       <span class="when">2026</span>
       <h3>Document Copilot</h3>
