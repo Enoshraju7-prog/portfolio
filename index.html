@@ -65,6 +65,7 @@ h1,h2,h3{font-family:'Inter Tight',Inter,system-ui,sans-serif;letter-spacing:-.0
 .hs.peel img{animation:peel .5s cubic-bezier(.3,1.5,.5,1)}
 @keyframes peel{0%{scale:1}35%{scale:.82}70%{scale:1.14}100%{scale:1}}
 .stag{position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 0;white-space:nowrap;background:#fff;color:#16130f;font:700 13px/1 'Inter Tight',Inter,sans-serif;font-size:clamp(11px,1.6cqw,14px);padding:.6em .9em;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25);opacity:0;scale:.9;transition:opacity .3s,scale .3s;pointer-events:none}
+.hs.lt .stag{left:auto;right:0;translate:0 0}
 .hs.on .stag,.hs:hover .stag,.hs.flash .stag{opacity:1;scale:1}
 .top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;z-index:6}
 .top a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;background:var(--hpill);color:var(--hpilltx);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-decoration:none;font:600 14px Inter,sans-serif;border:1px solid var(--hline)}
@@ -115,12 +116,12 @@ html:not(.js) .item{position:relative;opacity:1;transform:none;top:auto;left:aut
         <img class="alt" id="face2" alt="" aria-hidden="true">
           <button type="button" class="hs" data-k="1" aria-label="Chip sticker: Embedded Journey" style="--x:52.64%;--y:19.15%;--w:11.72%;--h:8.11%"><img src="assets/stk-chip.webp" alt=""><span class="stag">STM32 · Embedded Journey</span></button>
           <button type="button" class="hs" data-k="1" aria-label="Small chip sticker: Embedded Journey" style="--x:44.92%;--y:26.17%;--w:9.08%;--h:6.29%"><img src="assets/stk-chip2.webp" alt=""><span class="stag">STM32 · register-level C</span></button>
-          <button type="button" class="hs" data-k="2" aria-label="Receipt sticker: Kakinada Car Decors" style="--x:28.03%;--y:25.07%;--w:10.64%;--h:8.77%"><img src="assets/stk-receipt.webp" alt=""><span class="stag">KCD · shop system</span></button>
-          <button type="button" class="hs" data-k="3" aria-label="Car sticker: MM Car Care" style="--x:21.09%;--y:49.56%;--w:10.94%;--h:8.19%"><img src="assets/stk-car.webp" alt=""><span class="stag">MM Car Care</span></button>
-          <button type="button" class="hs" data-k="4" aria-label="Briefcase sticker: ZS Associates internship" style="--x:30.18%;--y:70.32%;--w:8.89%;--h:8.19%"><img src="assets/stk-case.webp" alt=""><span class="stag">ZS Associates</span></button>
-          <button type="button" class="hs" data-k="5" aria-label="Flame sticker: ONGC" style="--x:19.73%;--y:28.14%;--w:5.37%;--h:8.77%"><img src="assets/stk-flame.webp" alt=""><span class="stag">ONGC</span></button>
-          <button type="button" class="hs" data-k="6" aria-label="Graduation cap sticker: BITS Pilani" style="--x:64.75%;--y:27.05%;--w:11.72%;--h:9.14%"><img src="assets/stk-cap.webp" alt=""><span class="stag">BITS Pilani</span></button>
-          <button type="button" class="hs" data-go="more" aria-label="Spreadsheet sticker: Datasheet to Catalog, a PDF-to-Excel pipeline with an MCP agent" style="--x:68.8%;--y:39%;--w:9.8%;--h:6.9%"><img src="assets/stk-catalog.svg" alt=""><span class="stag">Datasheet → Catalog · MCP agent</span></button>
+          <button type="button" class="hs" data-k="3" aria-label="Receipt sticker: Kakinada Car Decors" style="--x:28.03%;--y:25.07%;--w:10.64%;--h:8.77%"><img src="assets/stk-receipt.webp" alt=""><span class="stag">KCD · shop system</span></button>
+          <button type="button" class="hs" data-k="4" aria-label="Car sticker: MM Car Care" style="--x:21.09%;--y:49.56%;--w:10.94%;--h:8.19%"><img src="assets/stk-car.webp" alt=""><span class="stag">MM Car Care</span></button>
+          <button type="button" class="hs" data-k="5" aria-label="Briefcase sticker: ZS Associates internship" style="--x:30.18%;--y:70.32%;--w:8.89%;--h:8.19%"><img src="assets/stk-case.webp" alt=""><span class="stag">ZS Associates</span></button>
+          <button type="button" class="hs" data-k="6" aria-label="Flame sticker: ONGC" style="--x:19.73%;--y:28.14%;--w:5.37%;--h:8.77%"><img src="assets/stk-flame.webp" alt=""><span class="stag">ONGC</span></button>
+          <button type="button" class="hs" data-k="7" aria-label="Graduation cap sticker: BITS Pilani" style="--x:64.75%;--y:27.05%;--w:11.72%;--h:9.14%"><img src="assets/stk-cap.webp" alt=""><span class="stag">BITS Pilani</span></button>
+          <button type="button" class="hs lt" data-k="2" aria-label="Spreadsheet sticker: Datasheet to Catalog, a PDF-to-Excel pipeline with an MCP agent" style="--x:68.8%;--y:39%;--w:9.8%;--h:6.9%"><img src="assets/stk-catalog.svg" alt=""><span class="stag">Datasheet → Catalog · MCP agent</span></button>
           <button type="button" class="hs" data-go="now" aria-label="Drone sticker: what I am building next" style="--x:56.05%;--y:47.37%;--w:16.89%;--h:8.11%"><img src="assets/stk-drone.webp" alt=""><span class="stag">Drone v1 · 2027</span></button>
           <button type="button" class="hs" data-go="now" aria-label="Sound wave sticker: Sound Eyes project" style="--x:24.02%;--y:60.01%;--w:6.15%;--h:7.09%"><img src="assets/stk-wave.webp" alt=""><span class="stag">Sound Eyes</span></button>
           <button type="button" class="hs" aria-label="Map pin sticker: Kakinada" style="--x:60.16%;--y:82.31%;--w:8.01%;--h:8.41%"><img src="assets/stk-pin.webp" alt=""><span class="stag">Kakinada, India</span></button>
@@ -156,6 +157,18 @@ html:not(.js) .item{position:relative;opacity:1;transform:none;top:auto;left:aut
         <li>Every study day written up, with diagrams</li>
       </ul>
       <a class="go" href="https://enosh-embedded.vercel.app">Read the notes ↗</a>
+    </article>
+
+    <article class="item">
+      <p class="yr">Dec 2026</p>
+      <h2><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg></span>Datasheet → Catalog</h2>
+      <p class="role">Forward-deployed-engineer take-home</p>
+      <ul>
+        <li>20 product datasheet PDFs turned into one Excel catalog</li>
+        <li>Every value cites its file and page, with no AI in the pipeline; 44/44 hand-checked values</li>
+        <li>An MCP agent answers spec questions from it, with sources</li>
+      </ul>
+      <a class="go" href="https://datasheet-catalog-agent.vercel.app">Read the write-up ↗</a>
     </article>
 
     <article class="item">
