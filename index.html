@@ -360,6 +360,7 @@ html:not(.js) .item{position:relative;opacity:1;transform:none;top:auto;left:aut
 <style>
 .ob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .ob article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.ob article:last-child:nth-child(odd){grid-column:1/-1}
 .ob h3{font-size:22px;margin:0;line-height:1.15}
 .ob p{margin:0;color:var(--mut);font-size:15px}
 .ob .when{display:block}
@@ -381,6 +382,13 @@ html:not(.js) .item{position:relative;opacity:1;transform:none;top:auto;left:aut
       <p>20 product datasheet PDFs into one Excel catalog where every value cites its file and page, with no AI in the pipeline. An agent then answers spec questions from it, with sources. Built as a forward-deployed-engineer take-home; 44/44 hand-checked values.</p>
       <div class="chips"><span>Python</span><span>pdfplumber</span><span>openpyxl</span><span>MCP</span><span>GPT-5 mini</span></div>
       <div class="links"><a href="https://datasheet-catalog-agent.vercel.app">Write-up ↗</a><a href="https://github.com/Enoshraju7-prog/datasheet-catalog-agent">Code ↗</a></div>
+    </article>
+    <article>
+      <span class="when">Dec 2026</span>
+      <h3>File Organizer agent harness</h3>
+      <p>An AI agent that tidies a messy folder, with every tool call shown live. It can't read secret files, API keys are hidden before the model sees them, and it asks before moving anything confidential. It remembers my rules for the next folder. Built while following a course on agent harnesses.</p>
+      <div class="chips"><span>Node.js</span><span>OpenWorker Harness SDK</span><span>Guardrails</span><span>Agent memory</span></div>
+      <div class="links"><a href="https://agent-harness-lab.vercel.app">Write-up ↗</a><a href="https://github.com/Enoshraju7-prog/agent-harness-practice">Code ↗</a></div>
     </article>
     <article>
       <span class="when">2026</span>
