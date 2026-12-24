@@ -236,7 +236,7 @@ html:not(.js) .item{position:relative;opacity:1;transform:none;top:auto;left:aut
 .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;margin-bottom:30px}
 .hd h2{font-size:clamp(32px,4.2vw,52px);line-height:1.05;margin:0}
 .hd p{margin:0;color:var(--mut);max-width:46ch}
-.rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
 .rail::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--line)}
 .rail li{position:relative;padding-top:40px}
 .rail li::before{content:"";position:absolute;top:7px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--mut)}
@@ -253,14 +253,13 @@ html:not(.js) .item{position:relative;opacity:1;transform:none;top:auto;left:aut
 <div class="in">
   <div class="hd">
     <h2>Now building</h2>
-    <p>One project at a time, each teaching the next: the drone first, then cars. Dates from January on are plans.</p>
+    <p>One project at a time, each teaching the next, building up to the drone. Dates from January on are plans.</p>
   </div>
   <ol class="rail">
     <li class="now"><div class="card"><span class="when">Now</span><h3>Debounced button interrupt</h3><p>Runs on my own GPIO driver. The first project in my notes.</p><span class="tag">In progress</span></div></li>
     <li><div class="card"><span class="when">Feb 2027</span><h3>Camera gimbal</h3><p>An MPU6050 and two servos keep a platform level. My first PID loop.</p><span class="tag">Planned</span></div></li>
     <li><div class="card"><span class="when">Mar – Apr 2027</span><h3>Self-balancing robot</h3><p>Harder PID and motor control, tuned live from a touch screen I build with LVGL.</p><span class="tag">Planned</span></div></li>
     <li><div class="card"><span class="when">Apr – Jun 2027</span><h3>Drone flight controller</h3><p>My own drivers, sensor fusion and PID on an STM32.</p><a href="projects/drone-flight-controller.html">See the plan →</a><span class="tag">Planned</span></div></li>
-    <li><div class="card"><span class="when">From Jul 2027</span><h3>Automotive and EV</h3><p>CAN networks, AUTOSAR and diagnostics on bench ECUs I build, leading to an EV control unit.</p><span class="tag">Planned</span></div></li>
   </ol>
 </div>
 </section>
