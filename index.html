@@ -93,24 +93,29 @@ html:not(.js) .photo{position:relative;height:70svh}
 html:not(.js) .panel{position:relative;width:auto}
 html:not(.js) .item{position:relative;opacity:1;transform:none;top:auto;left:auto;right:auto;padding:24px}
 @media (max-width:760px){
- .stage{display:flex;flex-direction:column;background-color:#7f8876}
+ .hero{background:#1a1e18}
+ .stage{display:flex;flex-direction:column;background:#868d80}
  .photo{position:relative;inset:auto;flex:1;min-height:0;overflow:hidden}
- .frame{--fx:50%;--fy:50%;--fh:130%;--zz:.03}
+ .frame{left:50%;top:6px;height:114%;translate:-45% 0;transform-origin:45% 0;--zz:.02}
+ .jig>img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 2.4%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 2.4%);mask-composite:intersect}
  .hs.on .stag{opacity:0}
  .top nav{display:none}
- .top a{min-height:38px;padding:0 12px;font-size:13px}
- .panel{position:relative;flex:none;width:auto;display:grid;padding:18px 20px 46px;border-left:0;border-radius:22px 22px 0 0;margin-top:-20px;background:#1a1e18;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}
+ .top a{min-height:34px;padding:0 11px;font-size:12.5px}
+ .panel{position:relative;flex:none;width:auto;display:grid;padding:16px 20px 40px;border-left:0;border-radius:22px 22px 0 0;margin-top:-20px;background:#1a1e18;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}
  .item{position:relative;grid-area:1/1;align-self:start;top:auto;left:auto;right:auto;transform:translateY(8px)}
  .item.on{transform:none}
- .yr{font-size:13px;margin-bottom:6px}
- .item h1{font-size:33px;margin-bottom:6px}
- .item h2{font-size:24px;gap:10px;margin-bottom:4px}
- .lg{width:34px;height:34px;border-radius:9px}
- .lg svg{width:20px;height:20px}
- .role{margin-bottom:10px;font-size:15px;line-height:1.4}
- .item li{font-size:15px;line-height:1.42;margin-bottom:5px;padding-left:20px}
- .hint{margin-top:12px}
- .dots{left:50%;right:auto;transform:translateX(-50%);bottom:2px}
+ .yr{font-size:12.5px;line-height:1.4;margin-bottom:5px}
+ .item h1{font-size:29px;margin-bottom:4px}
+ .item h2{font-size:22px;gap:9px;margin-bottom:4px}
+ .lg{width:30px;height:30px;border-radius:8px}
+ .lg svg{width:18px;height:18px}
+ .role{margin-bottom:8px;font-size:14px;line-height:1.4}
+ .item li{font-size:14px;line-height:1.4;margin-bottom:4px;padding-left:19px}
+ .go{min-height:40px;margin-top:6px;padding:0 16px;font-size:14px}
+ .hint{margin-top:9px;font-size:13px}
+ .dots{left:50%;right:auto;transform:translateX(-50%);bottom:0}
+ .dots button{height:40px}
+ .dots i{width:7px;height:7px}
 }
 @media (prefers-reduced-motion:reduce){.frame{scale:1!important}}
 </style>
@@ -127,7 +132,7 @@ html:not(.js) .item{position:relative;opacity:1;transform:none;top:auto;left:aut
           <button type="button" class="hs" data-k="6" aria-label="Briefcase sticker: ZS Associates internship" style="--x:30.18%;--y:70.32%;--w:8.89%;--h:8.19%"><img src="assets/stk-case.webp" alt=""><span class="stag">ZS Associates</span></button>
           <button type="button" class="hs" data-k="7" aria-label="Flame sticker: ONGC" style="--x:19.73%;--y:28.14%;--w:5.37%;--h:8.77%"><img src="assets/stk-flame.webp" alt=""><span class="stag">ONGC</span></button>
           <button type="button" class="hs" data-k="8" aria-label="Graduation cap sticker: BITS Pilani" style="--x:64.75%;--y:27.05%;--w:11.72%;--h:9.14%"><img src="assets/stk-cap.webp" alt=""><span class="stag">BITS Pilani</span></button>
-          <button type="button" class="hs lt" data-k="3" aria-label="Spreadsheet sticker: Datasheet to Catalog, a PDF-to-Excel pipeline with an MCP agent" style="--x:68.8%;--y:39%;--w:9.8%;--h:6.9%"><img src="assets/stk-catalog.svg" alt=""><span class="stag">Datasheet → Catalog · MCP agent</span></button>
+          <button type="button" class="hs lt" data-k="3" aria-label="Spreadsheet sticker: Datasheet to Catalog, a PDF-to-Excel pipeline with an MCP agent" style="--x:68.8%;--y:39%;--w:9.8%;--h:6.9%"><img src="assets/stk-catalog.webp" alt=""><span class="stag">Datasheet → Catalog · MCP agent</span></button>
           <button type="button" class="hs" data-k="2" aria-label="Sound wave sticker: Worship Beats" style="--x:24.02%;--y:60.01%;--w:6.15%;--h:7.09%"><img src="assets/stk-wave.webp" alt=""><span class="stag">Worship Beats</span></button>
           <button type="button" class="hs" data-go="now" aria-label="Drone sticker: what I am building next" style="--x:56.05%;--y:47.37%;--w:16.89%;--h:8.11%"><img src="assets/stk-drone.webp" alt=""><span class="stag">Drone v1 · 2027</span></button>
           <button type="button" class="hs" aria-label="Map pin sticker: Kakinada" style="--x:60.16%;--y:82.31%;--w:8.01%;--h:8.41%"><img src="assets/stk-pin.webp" alt=""><span class="stag">Kakinada, India</span></button>
@@ -507,7 +512,7 @@ html:not(.js) .bar{display:none}
     const box = hero.getBoundingClientRect();
     const top = box.top;
     bar.classList.toggle('show', box.bottom < window.innerHeight * 0.45);
-    const over = box.bottom > 60 ? '#7f8876' : getComputedStyle(document.body).backgroundColor;
+    const over = box.bottom > 60 ? '#868d80' : getComputedStyle(document.body).backgroundColor;
     if (tint.content !== over) tint.content = over;
     const p = s > 0 ? Math.min(1, Math.max(0, -top / s)) : 0;
     stage.style.setProperty('--p', p.toFixed(4));
